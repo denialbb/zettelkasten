@@ -85,7 +85,7 @@ header h1 {
 }
 `
 
-Header.afterDOMLoaded = script + "\n" + photographyScript
+Header.afterDOMLoaded = `(() => {\n${script}\n})();\n(() => {\n${photographyScript}\n})();`
 
 const constructor = (() => Header) satisfies QuartzComponentConstructor
 import { componentRegistry } from "./registry"
