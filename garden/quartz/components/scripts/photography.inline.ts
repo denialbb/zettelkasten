@@ -66,12 +66,13 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
           : photos.filter((p) => p.category === currentCategory)
 
       grid.innerHTML = ""
-      for (const p of visible) {
+      visible.forEach((p, idx) => {
         const a = document.createElement("a")
         a.className = "photo-item"
         a.href = p.src
         a.dataset.pswpWidth = String(p.w)
         a.dataset.pswpHeight = String(p.h)
+        a.dataset.index = String(idx)
 
         const img = document.createElement("img")
         img.src = p.thumb
@@ -83,7 +84,7 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
 
         a.appendChild(img)
         grid.appendChild(a)
-      }
+      })
     }
 
     if (filtersEl && categories.length > 2) {
@@ -110,7 +111,7 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
     activeLightbox = new PhotoSwipeLightbox({
       gallery: "#photo-gallery",
       children: "a.photo-item",
-      pswpModule: PhotoSwipe,
+      pswpModule: () => Promise.resolve({ default: PhotoSwipe }),
       bgOpacity: 1,
       bgClickAction: "close",
       tapAction: "close",
@@ -119,9 +120,20 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
     })
     activeLightbox.init()
 
+    const onGridClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest("a.photo-item") as HTMLAnchorElement | null
+      if (!link) return
+      e.preventDefault()
+      e.stopPropagation()
+      const idx = Number(link.dataset.index ?? 0)
+      activeLightbox?.loadAndOpen(idx)
+    }
+    grid.addEventListener("click", onGridClick, true)
+
     const w = window as unknown as { addCleanup?: (fn: () => void) => void }
     if (typeof w.addCleanup === "function") {
       w.addCleanup(() => {
+        grid.removeEventListener("click", onGridClick, true)
         if (activeLightbox) {
           activeLightbox.destroy()
           activeLightbox = null
