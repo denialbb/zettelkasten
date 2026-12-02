@@ -349,7 +349,39 @@ blockquote {
   }
 }
 
-/* Photography gallery (/photography) */
+/* Photography gallery (/photography) — minimal full-width layout */
+body:has(#photo-gallery) {
+  .sidebar.left,
+  .sidebar.right,
+  .breadcrumb-container,
+  .note-properties,
+  .content-meta,
+  .page-listing,
+  .page-listing + *,
+  footer,
+  hr {
+    display: none !important;
+  }
+
+  // Hide folder-page "0 items under this folder." paragraph
+  .center > .page-header + .popover-hint ~ p {
+    display: none !important;
+  }
+
+  #quartz-body {
+    display: block;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  .center {
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+}
+
 .photo-filters {
   display: flex;
   flex-wrap: wrap;

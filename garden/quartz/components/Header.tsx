@@ -1,6 +1,8 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 // @ts-ignore
 import script from "./scripts/animatedHeader.inline"
+// @ts-ignore
+import photographyScript from "./scripts/photography.inline"
 
 const Header: QuartzComponent = ({ children }: QuartzComponentProps) => {
   return (
@@ -83,7 +85,7 @@ header h1 {
 }
 `
 
-Header.afterDOMLoaded = script
+Header.afterDOMLoaded = script + "\n" + photographyScript
 
 const constructor = (() => Header) satisfies QuartzComponentConstructor
 import { componentRegistry } from "./registry"
