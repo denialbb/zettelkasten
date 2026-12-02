@@ -1,13 +1,13 @@
 // PhotoSwipe gallery initializer for /photography (SPA-safe)
+import PhotoSwipeLightbox from "photoswipe/lightbox"
+import PhotoSwipe from "photoswipe"
+
 const PSWP_GUARD = "__quartzPhotoGalleryInstalled"
 
 if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
   ;(globalThis as Record<string, unknown>)[PSWP_GUARD] = true
 
-  let activeLightbox: { destroy: () => void } | null = null
-  const dynamicImport = new Function("u", "return import(u)") as (
-    url: string,
-  ) => Promise<{ default: new (opts: Record<string, unknown>) => { init: () => void; destroy: () => void } }>
+  let activeLightbox: PhotoSwipeLightbox | null = null
 
   function ensurePhotoSwipeCss() {
     if (document.querySelector('link[data-pswp-css="true"]')) return
@@ -72,8 +72,6 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
         a.href = p.src
         a.dataset.pswpWidth = String(p.w)
         a.dataset.pswpHeight = String(p.h)
-        a.target = "_blank"
-        a.rel = "noreferrer"
 
         const img = document.createElement("img")
         img.src = p.thumb
@@ -109,14 +107,13 @@ if (!(globalThis as Record<string, unknown>)[PSWP_GUARD]) {
 
     renderGrid()
 
-    const { default: PhotoSwipeLightbox } = await dynamicImport(
-      "/static/photoswipe/photoswipe-lightbox.esm.min.js",
-    )
     activeLightbox = new PhotoSwipeLightbox({
       gallery: "#photo-gallery",
       children: "a.photo-item",
-      pswpModule: () => dynamicImport("/static/photoswipe/photoswipe.esm.min.js"),
+      pswpModule: PhotoSwipe,
       bgOpacity: 1,
+      bgClickAction: "close",
+      tapAction: "close",
       showHideAnimationType: "zoom",
       padding: { top: 24, bottom: 24, left: 24, right: 24 },
     })
