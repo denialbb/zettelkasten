@@ -319,6 +319,11 @@ blockquote {
   }
 }
 
+.header-nav-links {
+  display: flex;
+  gap: 0.85rem;
+}
+
 .header-social-links {
   display: flex;
   gap: 0.65rem;

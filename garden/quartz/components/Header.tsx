@@ -9,9 +9,14 @@ const Header: QuartzComponent = ({ children }: QuartzComponentProps) => {
         <canvas id="header-canvas"></canvas>
       </div>
       <nav class="header-links">
-        <a class="header-cv-link" href="/cv">
-          Curriculum Vitae
-        </a>
+        <div class="header-nav-links">
+          <a class="header-cv-link" href="/cv">
+            Curriculum Vitae
+          </a>
+          <a class="header-cv-link" href="/photography">
+            Photography
+          </a>
+        </div>
         <div class="header-social-links">
           <a href="https://www.linkedin.com/in/daniel-biasiotto-04b3b8447/" rel="me">
             LinkedIn
